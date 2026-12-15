@@ -15,6 +15,7 @@ export type FoodEntry = { name: string; protein: number; at: number };
 export type Day = { food: FoodEntry[]; water: number; feel: string[] };
 export type Shot = { date: string; med: string; site: string; at: number };
 export type WeighIn = { date: string; lb: number };
+export type Pledge = { start: string; weeks: number; bandBaseLb: number };
 
 export type State = {
   profile: Profile | null;
@@ -25,6 +26,8 @@ export type State = {
   weights: WeighIn[];
   bandBaseLb: number | null;
   landingStart: string | null; // day the Soft Landing plan began
+  workoutDays: string[]; // day keys when a full workout was finished
+  pledge: Pledge | null;
   habits: Record<string, boolean[]>; // week key -> habit ticks
 };
 
@@ -37,6 +40,8 @@ const EMPTY: State = {
   weights: [],
   bandBaseLb: null,
   landingStart: null,
+  workoutDays: [],
+  pledge: null,
   habits: {},
 };
 

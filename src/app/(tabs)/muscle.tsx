@@ -20,7 +20,12 @@ export default function Muscle() {
       const next = cur.includes(i) ? cur.filter((x) => x !== i) : [...cur, i];
       if (next.length === workout.moves.length) {
         const wk = weekKey();
-        return { ...st, workouts: { ...st.workouts, [wk]: (st.workouts[wk] ?? 0) + 1 }, moves: { date: today, workout: (which + 1) % WORKOUTS.length, done: [] } };
+        return {
+          ...st,
+          workouts: { ...st.workouts, [wk]: (st.workouts[wk] ?? 0) + 1 },
+          workoutDays: [...st.workoutDays, today],
+          moves: { date: today, workout: (which + 1) % WORKOUTS.length, done: [] },
+        };
       }
       return { ...st, moves: { date: today, workout: which, done: next } };
     });

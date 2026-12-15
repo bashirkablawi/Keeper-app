@@ -4,6 +4,7 @@ import { Ring } from '@/components/Ring';
 import { Button, Card, Chip, H3, Muted, Row, Screen, s } from '@/components/ui';
 import { DAYS, FEELINGS, FEELING_TIPS } from '@/data';
 import { weekday } from '@/dates';
+import { pledgeSummary } from '@/pledge';
 import { useStore, useWeekWorkouts } from '@/store';
 import { colors } from '@/theme';
 
@@ -20,6 +21,7 @@ export default function Today() {
   const workouts = useWeekWorkouts();
   const daysToShot = (p.shotDay - weekday() + 7) % 7;
   const shotText = daysToShot === 0 ? 'shot day today' : `next shot ${DAYS[p.shotDay]}`;
+  const pledge = pledgeSummary(state);
   const tips = today.feel.map((f) => FEELING_TIPS[f]).filter(Boolean);
 
   const toggleFeel = (f: string) =>
@@ -78,6 +80,16 @@ export default function Today() {
         </Row>
         <Muted>Strength helps the weight you lose come from fat, not muscle.</Muted>
         <Button label="Start workout" onPress={() => router.navigate('/muscle')} />
+      </Card>
+
+      <Card style={{ backgroundColor: colors.deep }}>
+        <Text style={{ color: '#fff', fontSize: 18, fontWeight: '700' }}>Keeper Pledge</Text>
+        <Text style={{ color: '#ffffffcc', marginTop: 4 }}>
+          {pledge
+            ? `${pledge.points} points · ${pledge.streak}-day protein streak · day ${pledge.elapsed} of ${pledge.totalDays}`
+            : 'Bet on yourself: pledge to keep it off for 4 or 8 weeks and earn points.'}
+        </Text>
+        <Button label={pledge ? 'See my pledge' : 'Start a pledge'} onPress={() => router.push('/pledge')} />
       </Card>
 
       <Pressable onPress={() => router.push('/setup')} style={{ padding: 12, alignItems: 'center' }}>
